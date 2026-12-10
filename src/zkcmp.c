@@ -290,6 +290,8 @@ main(int argc, char **argv)
 	while ((ch = getopt(argc, argv, "bgcpCPh:s:t:qx:")) != -1) {
 		switch (ch) {
 		case 'b':
+			if (b)
+				usage();;
 			b = 1;
 			break;
 		case 'c':
