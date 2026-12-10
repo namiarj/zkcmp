@@ -10,7 +10,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#if defined(__linux__)
+#ifdef __linux__
 #include <bsd/readpassphrase.h>
 #include <bsd/stdlib.h>
 #include <sys/prctl.h>
@@ -18,7 +18,7 @@
 #include <readpassphrase.h>
 #endif
 
-#if defined(__OpenBSD__)
+#ifdef __OpenBSD__
 #include <libgen.h>
 #endif
 
@@ -238,7 +238,7 @@ gen_salt(const char *o)
 	return OK_EXIT;
 }
 
-#if defined(__OpenBSD__)
+#ifdef __OpenBSD__
 static void
 lock_files(const struct zkcmp *z, int cmd, int argc, char **argv)
 {
@@ -274,7 +274,7 @@ main(int argc, char **argv)
 	int ch, cmd = 0, q = 0, b = 0;
 
 	guard(setrlimit(RLIMIT_CORE, &rl) == 0, "setrlimit");
-#if defined(__linux__)
+#ifdef __linux__
 	guard(prctl(PR_SET_DUMPABLE, 0) == 0, "prctl");
 #endif
 	guard(mlock(&sec, sizeof(sec)) == 0, "mlock");
@@ -338,7 +338,7 @@ main(int argc, char **argv)
 			usage();
 		}
 	}
-#if defined(__OpenBSD__)
+#ifdef __OpenBSD__
 	lock_files(&z, cmd, argc, argv);
 #endif
 	if (!z.h)

@@ -8,7 +8,7 @@
 
 #include "zkcmp.h"
 
-#if defined(LIBRESSL_VERSION_NUMBER)
+#ifdef LIBRESSL_VERSION_NUMBER
 #define BN_priv_rand_range(k, q) BN_rand_range((k), (q))
 #endif
 
