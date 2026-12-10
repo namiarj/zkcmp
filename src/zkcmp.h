@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#if defined(__linux__)
+#ifdef __linux__
 #include <endian.h>
 #else
 #include <sys/endian.h>
